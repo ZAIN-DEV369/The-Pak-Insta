@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Pak Insta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- navigation bar  -->
+   <nav class="navbar">
+    <div class="nav-brand">The Pak Insta</div>
+    <ul class="nav-menu align-items-center">
+      <li class="nav-item">
+        <a href="#" id="home-link" class="nav-link">Home</a>
+      </li>
+      <li class="nav-item">
+        <a href="#" id="dashboard-link" class="nav-link">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a href="#" id="auth-link" class="auth-btn">Login</a>
+      </li>
+      <li class="nav-item">
+        <button id="dark-mode-toggle" class="dark-mode-btn" title="Toggle Dark Mode">🌙</button>
+      </li>
+    </ul>
+   </nav>
+
+   <!-- main Content  -->
+
+   <main id="main-content">
+
+    <!-- home page  -->
+
+    <section id="home-page" class="page active">
+      <div class="page-header">
+        <h1>All Posts</h1>
+        <button id="toggle-search-home" class="btn-toggle-search">🔍 Search & Filter</button>
+      </div>
+      
+      <!-- Search, Filter, and Sort Controls -->
+      <div class="controls-container" id="home-controls-container" style="display: none;">
+        <div class="search-filter-wrapper">
+          <!-- Search by Title -->
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search posts by title..." class="search-input">
+            <span class="search-icon">🔍</span>
+          </div>
+          
+          <!-- Sort Options -->
+          <div class="sort-group">
+            <label for="sort-option">Sort by:</label>
+            <select id="sort-option" class="filter-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="most_liked">Most Liked</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Clear Filters Button -->
+        <button id="clear-filters" class="btn-clear">Clear All</button>
+      </div>
+      
+      <div id="posts-container" class="posts-container">
+        <!-- posts dynamically get hongy  -->
+      </div>
+    </section>
+
+
+    <section class="page" id="dashboard-page">
+      <div class="page-header">
+        <h1>Your Dashboard</h1>
+        <div class="header-actions">
+          <button id="toggle-search-dashboard" class="btn-toggle-search">🔍 Search & Filter</button>
+          <button id="create-post-btn" class="btn-create-post">+ Create Post</button>
+        </div>
+      </div>
+      
+      <!-- Search, Filter, and Sort Controls for Dashboard -->
+      <div class="controls-container" id="dashboard-controls-container" style="display: none;">
+        <div class="search-filter-wrapper">
+          <!-- Search by Title -->
+          <div class="search-box">
+            <input type="text" id="dashboard-search-input" placeholder="Search your posts by title..." class="search-input">
+            <span class="search-icon">🔍</span>
+          </div>
+          
+          <!-- Filter by Time -->
+          <div class="filter-group">
+            <label for="dashboard-time-filter">Filter by Time:</label>
+            <select id="dashboard-time-filter" class="filter-select">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="24h">Last 24 Hours</option>
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+              <option value="custom">Custom Range</option>
+            </select>
+          </div>
+          
+          <!-- Custom Date Range (hidden by default) -->
+          <div id="dashboard-custom-date-range" class="custom-date-range" style="display: none;">
+            <label for="dashboard-date-from">From:</label>
+            <input type="date" id="dashboard-date-from" class="date-input">
+            <label for="dashboard-date-to">To:</label>
+            <input type="date" id="dashboard-date-to" class="date-input">
+            <button id="dashboard-apply-custom-date" class="btn-apply">Apply</button>
+          </div>
+          
+          <!-- Sort Options -->
+          <div class="sort-group">
+            <label for="dashboard-sort-option">Sort by:</label>
+            <select id="dashboard-sort-option" class="filter-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Clear Filters Button -->
+        <button id="dashboard-clear-filters" class="btn-clear">Clear All</button>
+      </div>
+      
+      <div id="user-posts-container" class="posts-container">
+        <!-- User Posts dynamically get Hongy  -->
+      </div>
+    </section>
+
+    <!-- Create/Edit Post Modal -->
+    <div id="post-modal" class="modal">
+      <div class="modal-content post-modal-content">
+        <span class="close-post-modal">&times;</span>
+        <div class="post-form-container">
+          <h2 id="post-modal-title">Create New Post</h2>
+          <form id="post-form">
+            <input type="hidden" id="post-id">
+            <div class="form-group">
+              <label for="post-title">Title:</label>
+              <input type="text" id="post-title" required>
+            </div>
+            <div class="form-group">
+              <label for="post-description">Description:</label>
+              <textarea name="" id="post-description" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="post-image">Image URL</label>
+              <input type="text" id="post-image" required>
+            </div>
+            <div class="modal-form-actions">
+              <button type="submit" id="submit-post">Submit Post</button>
+              <button type="button" id="cancel-edit">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div id="comments-modal" class="modal">
+      <div class="modal-content comments-modal-content">
+        <span class="close-comments-modal">&times;</span>
+        <div class="comments-modal-header">
+          <h2 id="comments-modal-title">Comments</h2>
+        </div>
+        <div id="comments-modal-body" class="comments-modal-body">
+          <!-- Comments will be dynamically inserted here -->
+        </div>
+      </div>
+    </div>
+
+
+    <!-- auth modal  -->
+
+    <div id="auth-modal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="auth-tabs">
+          <button id="login-tab" class="tab-btn active">Login</button>
+          <button id="signup-tab" class="tab-btn">Sign Up</button>
+        </div>
+        <div id="login-form" class="auth-form active">
+          <h2>Login</h2>
+          <form id="login-form-content">
+            <div class="form-group">
+              <label for="login-username">Username:</label>
+              <input type="text" id="login-username" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password:</label>
+              <input type="password" id="login-password" required>
+            </div>
+            <button type="submit">Login</button>
+          </form>
+        </div>
+        <div id="signup-form" class="auth-form">
+          <h2>Sign Up</h2>
+          <form id="signup-form-content">
+            <div class="form-group">
+              <label for="signup-username">Username:</label>
+              <input type="text" id="signup-username" required>
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Password:</label>
+              <input type="password" id="signup-password" required>
+            </div>
+            <button type="submit">Sign Up</button>
+          </form>
+        </div>
+      </div>
+    </div>
+   </main>
+
+
+  
+</body>
+
+<script src="./app.js"></script>
+</html>
